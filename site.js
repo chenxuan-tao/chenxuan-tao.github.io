@@ -51,11 +51,11 @@
     center.replaceWith(left);
     left.classList.add("center");
   }
-  const thin = $(".who .thin"), rule = el("span", { className: "rule" });
+  const thin = $(".who .thin"), rule = el("span", { className: "rule" }, ...Array.from({ length: 5 }, () => el("i")));
   thin.after(rule);
   thin.parentElement.style.position = "relative";
 
-  // Measures the bar of a "T" in the font of the big name: its top, thickness and left end, per 1px of size.
+  // Measures a "T" in the font of the big name, per 1px of size: the top, thickness and ends of its bar, and its stem.
   let bar = null, barFont = "";
   function measureBar(css) {
     const font = `${css.fontWeight} 800px ${css.fontFamily}`;
@@ -69,7 +69,11 @@
     for (let i = 0; i < 1000; i++) ink.push(col[i * 4 + 3] / 255);
     const top = ink.findIndex((v) => v > 0);
     const thick = ink.reduce((a, v) => a + v, 0);
-    bar = { top: (850 - (top + 1 - ink[top])) / 800, thick: thick / 800, left: -m.actualBoundingBoxLeft / 800 };
+    bar = { top: (850 - (top + 1 - ink[top])) / 800, thick: thick / 800, left: -m.actualBoundingBoxLeft / 800,
+      right: m.actualBoundingBoxRight / 800 };
+    const row = x.getImageData(0, 600, 900, 1).data, inked = [];
+    for (let i = 0; i < 900; i++) if (row[i * 4 + 3]) inked.push(i);
+    bar.stem = [(inked[0] - 100) / 800, (inked.at(-1) + 1 - 100) / 800];
   }
 
   // Draws the T's bar and the line as one stroke. The name is resized by less than a pixel or so,
@@ -98,10 +102,25 @@
     const end = base - Math.round(size * low), start = end - bar.thick * size * px;
     const first = Math.floor(start + 0.02), soft = Math.min(100, Math.round((first + 1 - start) * 100));
     const isT = t(C.lastName).toUpperCase().startsWith("T");
-    rule.style.left = `${Math.floor((left + (isT ? bar.left * size : 0)) * px) / px - box.left}px`;
-    rule.style.top = `${(first - 1) / px - box.top - scrollY}px`; // one blank row first, to hide any soft edge of the T
-    rule.style.height = `${(end - first + 1) / px}px`;
-    rule.style.background = `linear-gradient(var(--paper) ${1 / px}px, color-mix(in srgb, var(--ink) ${soft}%, var(--paper)) 0 ${2 / px}px, var(--ink) 0)`;
+    const lineLeft = Math.floor((left + (isT ? bar.left * size : 0)) * px);
+    rule.style.left = `${lineLeft / px - box.left}px`;
+    rule.style.top = `${first / px - box.top - scrollY}px`;
+    rule.style.height = `${(end - first) / px}px`;
+    rule.style.background = "none";
+    // Three layers, each on whole pixels: a blank row that hides any soft edge of the T, a soft top row, the solid line
+    const layers = [[-1, 1, "var(--paper)"], [0, 1, `color-mix(in srgb, var(--ink) ${soft}%, var(--paper))`], [1, end - first - 1, "var(--ink)"]];
+    layers.forEach(([y, h, color], n) => {
+      Object.assign(rule.children[n].style, { top: `${y / px}px`, height: `${h / px}px`, background: color });
+    });
+    // Some screens paint the letters one pixel lower. Two blank patches hide what would show of the T's bar
+    // below the line, on either side of its stem.
+    const fromLeft = (x) => (left + x * size) * px - lineLeft; // screen pixels from the line's left end
+    [[-1, Math.floor(fromLeft(bar.stem[0]))], [Math.ceil(fromLeft(bar.stem[1])), Math.ceil(fromLeft(bar.right))]].forEach(([from, to], n) => {
+      Object.assign(rule.children[3 + n].style, {
+        display: isT ? "" : "none", background: "var(--paper)", top: `${(end - first) / px}px`, height: `${Math.ceil(px) / px}px`,
+        left: `${from / px}px`, width: `${(to - from) / px}px`,
+      });
+    });
   }
   // The line above the contact form is as thick as the one on the name.
   function matchLine() {
@@ -112,6 +131,21 @@
   }
   addEventListener("resize", () => { matchLine(); if (onHome) drawRule(); });
   document.fonts.ready.then(() => { barFont = ""; matchLine(); if (onHome) drawRule(); });
+
+  // Phones: the menu button opens the page links over the whole screen
+  const top = $(".top"), menu = $("#menu");
+  function openMenu(open) {
+    top.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.setAttribute("aria-label", t(open ? W.close : W.menu));
+    for (const m of document.querySelectorAll("main")) m.inert = open;
+  }
+  menu.onclick = () => openMenu(!top.classList.contains("open"));
+  top.addEventListener("click", (e) => { if (e.target.closest("a")) openMenu(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && top.classList.contains("open")) { openMenu(false); menu.focus(); }
+  });
+  matchMedia("(max-width: 700px)").addEventListener("change", () => openMenu(false));
 
   $("#linkedin").href = C.linkedin;
   $("#instagram").href = C.instagram;
@@ -127,6 +161,7 @@
     if (C.logo) $(".logo").setAttribute("aria-label", t(W.home));
     else $(".home-link").textContent = t(W.home);
     for (const a of document.querySelectorAll(".top nav a")) a.textContent = t(C.pages[a.hash.slice(1)].title);
+    openMenu(false);
     $("#prev").setAttribute("aria-label", t(W.previousPiece));
     $("#next").setAttribute("aria-label", t(W.nextPiece));
     $("#lang").setAttribute("aria-label", t(W.language));
@@ -475,6 +510,7 @@
   // The clicked picture grows into its page, and shrinks back on return.
   function route() {
     const id = decodeURIComponent(location.hash.slice(1)) || "home", was = here;
+    openMenu(false);
     if (id === was) return;
     if (viewer.open) viewer.close();
     const from = P.findIndex((p) => p.id === was), to = P.findIndex((p) => p.id === id);

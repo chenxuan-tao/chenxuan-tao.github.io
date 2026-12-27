@@ -256,6 +256,7 @@ const CONTENT = {
     // Read aloud by screen readers only
     previousPiece: { en: "Previous piece", zh: "上一件作品" },
     nextPiece: { en: "Next piece", zh: "下一件作品" },
+    menu: { en: "Menu", zh: "菜单" },
     pause: { en: "Pause movement", zh: "暂停滚动" },
     play: { en: "Play movement", zh: "继续滚动" },
     backToTop: { en: "Back to top", zh: "回到顶部" },

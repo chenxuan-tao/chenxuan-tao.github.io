@@ -52,6 +52,7 @@ main:focus { outline: none; }
 .top .logo img { display: block; height: 32px; margin-block: -9px; }
 .top nav { justify-self: end; display: flex; gap: 32px; }
 .top nav a:last-child, .top .name { margin-right: calc(var(--track) * -1); }
+#menu { display: none; } /* phones only */
 .thin { font-weight: 200; }
 
 /* The underline draws in from the left and leaves to the right.
@@ -115,6 +116,7 @@ button .i-play, .paused .i-pause { display: none; }
    a new font by itself. The values here are for the current font, until that runs. */
 .who .thin { position: relative; }
 .who .rule { position: absolute; top: .137em; width: 100vw; height: .0423em; background: currentColor; pointer-events: none; }
+.rule i { position: absolute; left: 0; width: 100%; }
 .role { margin-top: 10px; font-size: clamp(23px, 2.15vw, 36px); line-height: 1.18; font-weight: 700; white-space: pre-line; }
 .tagline { grid-column: 4; width: max-content; white-space: pre; font-weight: 700; letter-spacing: .03em; }
 /* Icons: flush with the right margin, so new ones extend the group to the left */
@@ -249,20 +251,37 @@ html:has(.viewer[open]) { overflow: hidden; }
   /* No Home here: the name leads back to the main page */
   .top { grid-template-columns: auto 1fr; font-size: 14px; }
   .top .name { --track: .06em; font-size: 12px; }
-  .top nav { --track: .03em; }
   .top .home-link { display: none; }
   .top:has(.logo) { grid-template-columns: auto 1fr auto; column-gap: 12px; }
-  .top nav { gap: clamp(8px, 4vw, 20px); }
+  /* The menu button; the page links open over the whole screen */
+  #menu { display: grid; justify-self: end; align-self: center; margin: -15px -12px; }
+  #menu svg { width: 20px; height: 20px; }
+  .i-close, .open .i-menu { display: none; }
+  .open .i-close { display: inline; }
+  .open > * { position: relative; z-index: 4; }
+  .top nav {
+    --track: .03em;
+    position: fixed; inset: 0; z-index: 3; justify-self: stretch; padding: 112px var(--edge-x) var(--edge-bottom);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; overflow: auto;
+    background: var(--paper); font-size: 30px;
+    opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+  }
+  .open nav { opacity: 1; visibility: visible; }
+  .top nav a { padding-block: 14px; margin-block: 0; }
+  .top nav a::after { bottom: 6px; height: 2px; }
+  html:has(.top.open) { overflow: hidden; }
   /* Title only, with the pause button beside its last line */
   .caption { position: relative; }
   .label { grid-column: 1 / -1; }
   .label h2 { letter-spacing: .05em; margin-bottom: 0; padding-right: 28px; }
   .label p { display: none; } /* the description is on the project page */
   .controls { position: absolute; right: 0; bottom: -11px; }
-  .who h1 { font-size: clamp(30px, 10.2vw, 60px); }
-  /* Tagline and icons share one line; the icons drop below if there are too many to fit */
-  .intro { display: flex; flex-wrap: wrap; row-gap: 40px; column-gap: 12px; }
-  .who { flex: 0 0 100%; margin: 0; }
+  .who h1 { font-size: clamp(22px, 7vw, 42px); }
+  .role { margin-top: 8px; font-size: 14px; line-height: 1.3; letter-spacing: .02em; }
+  /* No tagline here. The icons share the last line of the job title. */
+  .home .tagline { display: none; }
+  .intro { display: flex; column-gap: 12px; }
+  .who { flex: 1 1 0; margin: 0; }
   .tagline { font-size: 13px; }
   .corner { margin-left: auto; margin-right: -8px; }
   .corner a, .corner button { width: 36px; }
@@ -283,6 +302,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .role { margin-top: 8px; font-size: clamp(20px, 1.75vw, 28px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .label, #to-top, .bar, .top a::after, .links a::after, .pager a::after { transition: none; }
+  .label, #to-top, .bar, .top nav, .top a::after, .links a::after, .pager a::after { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
