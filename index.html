@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chenxuan Tao portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for biomedical illustration, animation and 3D work. A row of pieces moves sideways by itself, enlarging one at a time with its title above; clicking a piece opens its own page. A Work page shows every piece in a two-column grid, and the other pages end with a short contact form. Off-white page, dark brown type, gray placeholder images on a five-column grid. Switches between English and Chinese.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#home" data-name></a>
+  <a class="home-link" href="#home">Home</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<a class="bar" href="#home" data-name></a>
+
+<main id="home" class="home" tabindex="-1">
+  <section class="show" aria-label="Selected work">
+    <div class="caption grid">
+      <div class="label"><h2></h2><p></p></div>
+      <div class="controls">
+        <span class="count"></span>
+        <button id="play"><svg viewBox="0 0 16 16"><path class="i-pause" d="M5.5 3v10M10.5 3v10"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+      </div>
+    </div>
+    <div class="strip">
+      <span class="pole"></span>
+      <div class="row"></div>
+      <button id="prev" class="arrow"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button id="next" class="arrow"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </section>
+  <section class="intro grid">
+    <div class="who">
+      <h1 data-name></h1>
+      <p class="role"></p>
+    </div>
+    <p class="tagline"></p>
+    <div class="corner">
+      <a id="linkedin" aria-label="LinkedIn"><svg viewBox="2 2 20 20"><path fill-rule="evenodd" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2.2 7.6v9.2h3V9.6zM6.7 5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM10 9.600v9.200h3v-4.900c0-1.300.5-2.100 1.600-2.100s1.500.8 1.500 2.100v4.900h3v-5.500c0-2.600-1.300-3.900-3.300-3.900-1.400 0-2.300.7-2.800 1.500V9.600z"/></svg></a>
+      <a id="instagram" aria-label="Instagram"><svg viewBox="2 2 20 20"><path fill-rule="evenodd" d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg></a>
+      <!-- To add another icon, copy one of the links above -->
+      <button id="lang"><svg viewBox="2 2 20 20"><rect x="2" y="2" width="20" height="20" rx="1"/><path class="to-zh" d="M6.500 8.200h11v6h-11zM12 5v14"/><path class="to-en" d="M10.500 8H6.300v8h4.200M6.300 12h3.700M13.500 16.500V8l4.700 8V7.500"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<main id="page" class="page" tabindex="-1" hidden></main>
+
+<script src="content.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
