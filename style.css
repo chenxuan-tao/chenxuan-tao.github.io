@@ -73,7 +73,7 @@ main:focus { outline: none; }
 .caption { align-items: end; min-height: 78px; margin-bottom: 18px; }
 .label { display: flex; flex-direction: column; justify-content: flex-end; grid-column: 2 / span 2; transition: opacity .2s; }
 .label.swap { opacity: 0; }
-.label h2 { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.2; letter-spacing: .08em; text-wrap: balance; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+.label h2 { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.2; letter-spacing: .08em; text-wrap: balance; text-transform: none; font-weight: 700; margin-bottom: 6px; }
 .label p { max-width: 560px; text-wrap: balance; }
 .controls { grid-column: 5; display: flex; align-items: center; margin-right: -14px; }
 .count { margin-right: auto; font-variant-numeric: tabular-nums; }
