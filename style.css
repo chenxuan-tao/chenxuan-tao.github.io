@@ -253,12 +253,12 @@ html:has(.viewer[open]) { overflow: hidden; }
   .top .home-link { display: none; }
   .top:has(.logo) { grid-template-columns: auto 1fr auto; column-gap: 12px; }
   .top nav { gap: clamp(8px, 4vw, 20px); }
-  /* The title takes the full width; the pause button sits beside the description */
+  /* Title only, with the pause button beside its last line */
   .caption { position: relative; }
   .label { grid-column: 1 / -1; }
-  .label h2 { letter-spacing: .05em; }
-  .label p { padding-right: 44px; }
-  .controls { position: absolute; right: 0; bottom: -12px; }
+  .label h2 { letter-spacing: .05em; margin-bottom: 0; padding-right: 28px; }
+  .label p { display: none; } /* the description is on the project page */
+  .controls { position: absolute; right: 0; bottom: -11px; }
   .who h1 { font-size: clamp(30px, 10.2vw, 60px); }
   /* Tagline and icons share one line; the icons drop below if there are too many to fit */
   .intro { display: flex; flex-wrap: wrap; row-gap: 40px; column-gap: 12px; }
