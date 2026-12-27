@@ -1,11 +1,10 @@
 /* To change the font: put the new file in "fonts" and update the src line,
    or change --font below to any font name. */
-@font-face {
-  font-family: "Site font";
-  src: url("fonts/inter.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
+@font-face { font-family: "Site font"; src: url("fonts/zen-kaku-gothic-new-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Site font"; src: url("fonts/zen-kaku-gothic-new-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Site font"; src: url("fonts/zen-kaku-gothic-new-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Site font"; src: url("fonts/zen-kaku-gothic-new-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Site font"; src: url("fonts/zen-kaku-gothic-new-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -30,7 +29,7 @@ body {
   display: flex; flex-direction: column;
   padding: var(--edge-y) var(--edge-x) var(--edge-bottom);
   background: var(--paper); color: var(--ink);
-  font: 600 15px/1.35 var(--font);
+  font: 500 15px/1.35 var(--font);
 }
 a { color: inherit; text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -53,7 +52,7 @@ main:focus { outline: none; }
 .top nav { justify-self: end; display: flex; gap: 32px; }
 .top nav a:last-child, .top .name { margin-right: calc(var(--track) * -1); }
 #menu { display: none; } /* phones only */
-.thin { font-weight: 200; }
+.thin { font-weight: 300; }
 
 /* The underline draws in from the left and leaves to the right.
    It stays under the page you are on. */
@@ -74,7 +73,7 @@ main:focus { outline: none; }
 .caption { align-items: end; min-height: 78px; margin-bottom: 18px; }
 .label { display: flex; flex-direction: column; justify-content: flex-end; grid-column: 2 / span 2; transition: opacity .2s; }
 .label.swap { opacity: 0; }
-.label h2 { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.2; letter-spacing: .08em; text-wrap: balance; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
+.label h2 { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.2; letter-spacing: .08em; text-wrap: balance; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
 .label p { max-width: 560px; text-wrap: balance; }
 .controls { grid-column: 5; display: flex; align-items: center; margin-right: -14px; }
 .count { margin-right: auto; font-variant-numeric: tabular-nums; }
@@ -110,7 +109,7 @@ button .i-play, .paused .i-pause { display: none; }
 
 .intro { align-items: end; align-items: last baseline; }
 .who { grid-column: 1 / span 3; text-transform: uppercase; }
-.who h1 { font-size: clamp(38px, 4.4vw, 72px); line-height: 1; letter-spacing: .055em; font-weight: 700; margin-left: -.03em; white-space: nowrap; }
+.who h1 { font-size: clamp(38px, 4.4vw, 72px); line-height: 1; letter-spacing: .055em; font-weight: 900; margin-left: -.03em; white-space: nowrap; }
 /* The line continues the bar of the thin T and runs off the page.
    site.js measures the font and sets its exact height and thickness, so it follows
    a new font by itself. The values here are for the current font, until that runs. */
@@ -118,7 +117,7 @@ button .i-play, .paused .i-pause { display: none; }
 .who .rule { position: absolute; top: .137em; width: 100vw; height: .0423em; background: currentColor; pointer-events: none; }
 .rule i { position: absolute; left: 0; width: 100%; }
 .role { margin-top: 10px; font-size: clamp(23px, 2.15vw, 36px); line-height: 1.18; font-weight: 700; white-space: pre-line; }
-.tagline { grid-column: 4; width: max-content; white-space: pre; font-weight: 700; letter-spacing: .03em; }
+.tagline { grid-column: 4; width: max-content; white-space: pre; font-weight: 500; letter-spacing: .03em; }
 /* Icons: flush with the right margin, so new ones extend the group to the left */
 .corner { grid-column: 5; display: flex; justify-content: flex-end; align-items: baseline; margin-right: -12px; }
 .corner::before { content: "\200b"; } /* puts the bottom of every icon on the text's baseline */
@@ -131,7 +130,7 @@ button .i-play, .paused .i-pause { display: none; }
 
 /* Project pages and stand-in pages */
 .page { flex: 1; display: flex; flex-direction: column; padding-top: clamp(48px, 9svh, 96px); }
-.page h1 { font-size: 23px; line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; margin-bottom: 8px; }
+.page h1 { font-size: 23px; line-height: 1.2; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
 .page h2 { font-size: 15px; line-height: 1.35; }
 /* Work: change the 2 for more columns, and the gap for more space between pieces */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -174,8 +173,8 @@ button .i-play, .paused .i-pause { display: none; }
 .project { --h: clamp(22px, 2vw, 32px); }
 .project header { grid-column: 1 / span 3; }
 .project .type { font-size: clamp(18px, 1.7vw, 27px); line-height: 1.2; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; }
-.project h1 { margin: 6px 0 12px -.04em; font-size: clamp(40px, 4.4vw, 72px); line-height: 1.1; letter-spacing: .08em; text-transform: none; text-wrap: balance; overflow-wrap: break-word; }
-.project .short { max-width: 380px; font-weight: 700; letter-spacing: .03em; }
+.project h1 { margin: 6px 0 12px -.04em; font-size: clamp(40px, 4.4vw, 72px); line-height: 1.1; letter-spacing: .03em; text-transform: none; text-wrap: balance; overflow-wrap: break-word; }
+.project .short { max-width: 380px; font-weight: 500; letter-spacing: .03em; }
 .course { grid-column: 4 / -1; justify-self: end; align-self: last baseline; letter-spacing: .03em; }
 .course div + div { margin-top: 16px; }
 .course dt { font-weight: 700; }
@@ -305,3 +304,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .label, #to-top, .bar, .top nav, .top a::after, .links a::after, .pager a::after { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Project title: the right edge of its box sits on the centre line (wide screens) */
+@media (min-width: 1001px) { .project header { width: calc(100% - (100% - 2 * var(--gap)) / 6); } }
