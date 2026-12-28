@@ -106,6 +106,12 @@ button .i-play, .paused .i-pause { display: none; }
 .frame, .frame *, .piece, .work a, .viewer img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .frame.filled { background: var(--frame); }
 .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Home and Work: the picture fills the frame (cropped, never stretched).
+   "focus" in content.js picks which part shows. */
+.piece .frame img, .work .frame img { object-fit: cover; }
+/* Project page: the whole picture, edge to edge, no grey bars */
+.frame.filled.hero:has(img), .project .images .frame.filled { display: block; aspect-ratio: auto; background: none; }
+.frame.filled.hero img, .project .images .frame.filled img { height: auto; }
 
 .intro { align-items: end; align-items: last baseline; }
 .who { grid-column: 1 / span 3; text-transform: uppercase; }

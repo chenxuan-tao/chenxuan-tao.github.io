@@ -24,6 +24,7 @@
         ...(small && sizes ? { sizes, srcset: `${encodeURI(small)} 1600w, ${encodeURI(item.image)} 2400w` } : {}),
         src: small || item.image,
       }));
+      if (item.focus) f.lastChild.style.objectPosition = item.focus;
     }
     return f;
   };
