@@ -16,7 +16,9 @@
 
 const CONTENT = {
   // The first name is bold and the last name is thin
-  firstName: "Chenxuan",
+  firstName: "Jenson",
+  // Shown small above the big name on the main page
+  givenName: "Chenxuan",
   lastName: "Tao",
 
   // Your logo, later: put the file in "images" and write logo: "images/logo.svg".
@@ -56,7 +58,7 @@ const CONTENT = {
       courseCode: "MSc 2012",
       instructor: "Shelley Wall, Mel Armstrong",
       audience: {"en": "Athletes, Sports Lovers", "zh": "运动员、体育爱好者"},
-      medium: "Adobe Photoshop, Adobe Illustrator, Adobe InDesign",
+      medium: "Artstudio Pro, Adobe Photoshop, Adobe Illustrator, Autodesk Maya",
       date: "2026",
       about: {"en": "Using my own surfing as reference, this self-portrait shows how the amygdala routes the same wave toward thrill or fear, a divergence in valence assignment.", "zh": "本作品以我自己的冲浪经历为参照，以自画像呈现杏仁核如何把同一道浪导向兴奋或恐惧，即情绪效价赋值的分岔点。"},
       image: "images/thrill-and-fear.jpg",
@@ -205,15 +207,15 @@ const CONTENT = {
     about: {
       title: { en: "About", zh: "关于" },
       kicker: { en: "About me", zh: "关于我" },
-      name: { en: "Chenxuan Tao", zh: "Chenxuan Tao" },
+      name: { en: "Jenson Tao", zh: "Jenson Tao" },
       photo: "images/portrait.jpg",
       education: [
         { degree: { en: "BSc in Sport Rehabilitation,", zh: "运动康复理学学士，" }, school: { en: "Beijing Sport University, China", zh: "北京体育大学" } },
         { degree: { en: "MSc in Biomedical Communications,", zh: "生物医学传播理学硕士，" }, school: { en: "University of Toronto, Canada (expected 2027)", zh: "加拿大多伦多大学（预计 2027 年毕业）" } },
       ],
       intro: {
-        en: "Hi, my name is Chenxuan. I’m a medical illustrator with a clinical background as a physiotherapist specializing in sports medicine. I’m passionate about communicating complex scientific concepts through multimedia.\n\nI’m particularly interested in creating patient education materials and developing interactive digital health tools for clinical settings.",
-        zh: "你好，我是 Chenxuan，一名医学插画师，曾是专注运动医学的物理治疗师。我热衷于用多媒体方式传达复杂的科学概念。\n\n我尤其关注患者教育材料，以及面向临床场景的互动式数字健康工具。",
+        en: "Hi, my name is Chenxuan (Jenson). I’m a medical illustrator with a clinical background as a physiotherapist specializing in sports medicine. I’m passionate about communicating complex scientific concepts through multimedia.\n\nI’m particularly interested in creating patient education materials and developing interactive digital health tools for clinical settings.",
+        zh: "你好，我是 Chenxuan（Jenson），一名医学插画师，曾是专注运动医学的物理治疗师。我热衷于用多媒体方式传达复杂的科学概念。\n\n我尤其关注患者教育材料，以及面向临床场景的互动式数字健康工具。",
       },
       spare: {
         en: "In my spare time, I’m usually at the gym or trying a new sport.\nI love cooking and enjoy all kinds of food (except insects).\nI also love travelling and exploring the world.",
@@ -251,7 +253,8 @@ const CONTENT = {
     fullSize: { en: "View full size", zh: "查看大图" },
     close: { en: "Close", zh: "关闭" },
     touch: { en: "Get connected for more information.", zh: "保持联系，了解更多。" },
-    yourEmail: { en: "Email.com", zh: "邮箱" },
+    yourSubject: { en: "Subject.", zh: "主题" },
+    yourEmail: { en: "Email.", zh: "邮箱" },
     yourMessage: { en: "Message.", zh: "留言" },
     firstName: { en: "First Name.", zh: "名" },
     lastName: { en: "Last Name.", zh: "姓" },

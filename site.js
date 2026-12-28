@@ -158,6 +158,7 @@
       n.children[1].textContent = t(C.lastName);
     }
     $(".role").textContent = t(C.jobTitle);
+    $(".given").textContent = t(C.givenName);
     $(".tagline").textContent = t(C.tagline);
     if (C.logo) $(".logo").setAttribute("aria-label", t(W.home));
     else $(".home-link").textContent = t(W.home);
@@ -437,16 +438,17 @@
   }
 
   // The contact form. What was typed is kept while people change page or language.
-  const note = { email: "", message: "" };
+  const note = { subject: "", email: "", message: "" };
   function touchForm() {
     const email = el("input", { id: "touch-email", type: "email", name: "email", autocomplete: "email", required: true, value: note.email, placeholder: t(W.yourEmail), ariaLabel: t(W.yourEmail) });
+    const subject = el("input", { id: "touch-subject", name: "subject", required: true, value: note.subject, placeholder: t(W.yourSubject), ariaLabel: t(W.yourSubject) });
     const message = el("textarea", { id: "touch-message", name: "message", required: true, value: note.message, placeholder: t(W.yourMessage), ariaLabel: t(W.yourMessage) });
     const send = el("button", { type: "submit", textContent: t(W.send) });
     const status = el("output");
     const form = el("form", { className: "touch" },
-      el("h2", { textContent: t(W.touch) }), email, message,
+      el("h2", { textContent: t(W.touch) }), el("div", { className: "pair" }, subject, email), message,
       el("div", {}, send, status));
-    form.oninput = () => { note.email = email.value; note.message = message.value; };
+    form.oninput = () => { note.subject = subject.value; note.email = email.value; note.message = message.value; };
     form.onsubmit = async (e) => {
       e.preventDefault();
       if (!C.formUrl) { status.textContent = t(W.notConnected); return; }
@@ -458,7 +460,7 @@
       } catch {}
       send.disabled = false;
       status.textContent = t(ok ? W.sent : W.notSent);
-      if (ok) { form.reset(); email.value = message.value = note.email = note.message = ""; }
+      if (ok) { form.reset(); subject.value = email.value = message.value = note.subject = note.email = note.message = ""; }
     };
     return form;
   }

@@ -466,3 +466,11 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 /* Description and process text look like the lines under "Target Audience" */
 .project .about p, .process-step p { font-size: clamp(16px, 1.25vw, 19px); font-weight: 400; line-height: inherit; letter-spacing: .03em; }
+/* The small form: subject and email side by side, like the one on the Contact page */
+.touch .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Project pages: a whole picture, tall or wide, fits on one screen */
+.project .hero.frame.filled img, .project .images .frame.filled img { width: auto; max-width: 100%; max-height: calc(100svh - 48px); margin-inline: auto; }
+/* The given name, small and thin above the big name */
+.who .given { font-size: clamp(16px, 2.4vw, 40px); line-height: 1.2; letter-spacing: .055em; font-weight: 300; margin-bottom: 4px; }
+/* Process pictures at 80% of the block, centred (phones keep the full width) */
+@media (min-width: 701px) { .stagger { width: 80%; margin-inline: auto; } }
