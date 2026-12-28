@@ -197,8 +197,8 @@ const CONTENT = {
     },
     {
       id: "pirate-macaw",
-      title: { en: "Sparrow the Pirate", zh: "海盗 Sparrow" },
-      description: { en: "A pirate Sparrow seeking treasures", zh: "一位寻宝的“Sparrow”海盗" },
+      title: { en: "Free Sculpt: Pirate Macaw", zh: "自由雕刻：海盗金刚鹦鹉" },
+      description: { en: "Sparrow the Pirate", zh: "海盗 Sparrow" },
       type: { en: "3D Modeling", zh: "3D 建模" },
       courseCode: "MSc 2003",
       instructor: "Nicholas Woolridge",
@@ -261,6 +261,43 @@ const CONTENT = {
       video: "",
       process: [],
     },
+    {
+      // In progress: shown on Home and Work, with no page of its own yet
+      id: "robotic-prostatectomy",
+      hidden: true,  // not shown for now: delete this line to bring it back
+      soon: true,
+      title: { en: "Robotic-Assisted Radical Prostatectomy", zh: "机器人辅助根治性前列腺切除术" },
+      description: { en: "A surgical illustration series", zh: "一组手术插画" },
+      type: { en: "Illustration", zh: "插画" },
+      image: "images/robotic-prostatectomy.jpg",
+      imageSmall: "images/robotic-prostatectomy-small.jpg",
+      video: "",
+    },
+    {
+      // In progress: shown on Home and Work, with no page of its own yet
+      id: "mrp-ai-visualization",
+      hidden: true,  // not shown for now: delete this line to bring it back
+      soon: true,
+      title: { en: "Transparency, Trust and Ethics of AI in Medical Visualization", zh: "医学可视化中人工智能的透明度、信任与伦理" },
+      description: { en: "Master’s Research Project", zh: "硕士研究项目" },
+      type: { en: "Research", zh: "研究" },
+      image: "images/mrp-ai-visualization.jpg",
+      imageSmall: "images/mrp-ai-visualization-small.jpg",
+      video: "",
+    },
+    {
+      // In progress: shown on Home and Work, with no page of its own yet
+      id: "catfe",
+      hidden: true,  // not shown for now: delete this line to bring it back
+      soon: true,
+      veil: { en: "Construction in Progress", zh: "建设中" },
+      title: { en: "Catfé", zh: "Catfé" },
+      description: { en: "An animation about caffeine", zh: "一部关于咖啡因的动画" },
+      type: { en: "Animation", zh: "动画" },
+      image: "images/catfe.jpg",
+      imageSmall: "images/catfe-small.jpg",
+      video: "",
+    },
   ],
 
   // Work shows every piece in a grid. About and Contact are simple stand-ins for now.
@@ -320,6 +357,9 @@ const CONTENT = {
     yourMessage: { en: "Message.", zh: "留言" },
     all: { en: "All", zh: "全部" },
     animation: { en: "Animation", zh: "动画" },
+    interactivity: { en: "Interactivity", zh: "交互" },
+    research: { en: "Research", zh: "研究" },
+    inProgress: { en: "In Progress", zh: "进行中" },
     comingSoon: { en: "Coming soon.", zh: "敬请期待。" },
     filter: { en: "Filter by category", zh: "按类别筛选" },
     mailBefore: { en: "Email me directly at ", zh: "可直接发邮件至 " },

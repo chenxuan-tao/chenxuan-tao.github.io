@@ -171,7 +171,7 @@
   fixedText();
 
   /* ---------- The row ---------- */
-  const row = $(".row"), label = $(".label"), P = C.projects;
+  const row = $(".row"), label = $(".label"), P = C.projects.filter((p) => !p.hidden);
   const mod = (a, n) => ((a % n) + n) % n;
 
   // A short list is repeated so that the loop never shows a hole.
@@ -179,11 +179,30 @@
   do slots.push(...P); while (slots.length < 8);
   const N = slots.length;
 
+  // A work in progress has no page: a click veils its picture and says so
+  const veil = (a, p) => {
+    if (!p.soon) return a;
+    a.classList.add("soon");
+    a.dataset.soon = t(p.veil || W.inProgress);
+    return a;
+  };
+  let unveil = 0;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a.soon");
+    // A first click that only brings a small piece forward has already been handled by the row
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    clearTimeout(unveil);
+    for (const b of document.querySelectorAll("a.soon.veiled")) b.classList.remove("veiled");
+    a.classList.add("veiled");
+    unveil = setTimeout(() => a.classList.remove("veiled"), 2500);
+  });
+
   const pieces = slots.map((p, i) => {
     const a = el("a", { className: "piece", href: `#${p.id}`, draggable: false }, frame(p));
     if (i >= P.length) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); }
     a.addEventListener("focus", () => { if (a.matches(":focus-visible")) go(nearest(i)); });
-    row.append(a);
+    row.append(veil(a, p));
     return a;
   });
 
@@ -399,7 +418,7 @@
   }
 
   function projectPage(p) {
-    const i = P.indexOf(p), before = P[mod(i - 1, P.length)], after = P[(i + 1) % P.length];
+    const paged = P.filter((q) => !q.soon), i = paged.indexOf(p), before = paged[mod(i - 1, paged.length)], after = paged[(i + 1) % paged.length];
     const hero = frame(p, t(p.title), "90vw");
     hero.classList.add("hero");
     const v = hero.querySelector("video");
@@ -430,8 +449,9 @@
   // The Work page's categories. The choice is kept while people open a piece and come back.
   let shownType = "";
   function workFilter(grid) {
-    // Categories come from the works, plus Animation, which is shown before it has any
-    const types = new Map([...P.map((p) => [p.type.en, p.type]), [W.animation.en, W.animation]]);
+    // Categories come from the works; these three always follow, in this order, even when empty
+    const fixed = [W.animation, W.interactivity, W.research];
+    const types = new Map([...P.map((p) => p.type).filter((x) => !fixed.some((f) => f.en === x.en)), ...fixed].map((x) => [x.en, x]));
     const empty = el("p", { className: "empty", textContent: t(W.comingSoon) });
     const buttons = ["", ...types.keys()].map((key) => {
       const b = el("button", { type: "button", textContent: t(key ? types.get(key) : W.all) });
@@ -456,7 +476,7 @@
       a.setAttribute("aria-label", `${t(p.title)}, ${t(p.type)}`);
       const v = a.querySelector("video");
       if (v && !still.matches) v.autoplay = true;
-      return a;
+      return veil(a, p);
     }));
   }
 
@@ -570,9 +590,12 @@
   addEventListener("scroll", scrolled, { passive: true });
 
   function render(id) {
-    const p = P.find((q) => q.id === id), s = !p && Object.hasOwn(C.pages, id) && C.pages[id];
+    const p = P.find((q) => q.id === id && !q.soon), s = !p && Object.hasOwn(C.pages, id) && C.pages[id];
     onHome = !p && !s;
-    pieces.forEach((a, i) => a.setAttribute("aria-label", `${t(slots[i].title)}, ${t(slots[i].type)}`));
+    pieces.forEach((a, i) => {
+      a.setAttribute("aria-label", `${t(slots[i].title)}, ${t(slots[i].type)}`);
+      veil(a, slots[i]);
+    });
     home.hidden = !onHome;
     page.hidden = onHome;
     $(".home .intro").append(icons);
