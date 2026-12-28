@@ -33,7 +33,7 @@ const CONTENT = {
   // The contact form needs a form service (such as Formspree) to deliver
   // messages to your inbox. Paste the address it gives you here. While this is
   // empty, the form tells visitors that nothing was sent.
-  formUrl: "",
+  formUrl: "https://formspree.io/f/mzegobbo",
 
   // Bottom right icons
   linkedin: "https://www.linkedin.com/in/chenxuan-tao/",
