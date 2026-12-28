@@ -197,7 +197,7 @@ const CONTENT = {
     },
     {
       id: "pirate-macaw",
-      title: { en: "Free Sculpt: Pirate Macaw", zh: "自由雕刻：海盗金刚鹦鹉" },
+      title: { en: "Sparrow the Pirate", zh: "海盗 Sparrow" },
       description: { en: "A pirate Sparrow seeking treasures", zh: "一位寻宝的“Sparrow”海盗" },
       type: { en: "3D Modeling", zh: "3D 建模" },
       courseCode: "MSc 2003",
@@ -319,6 +319,8 @@ const CONTENT = {
     yourEmail: { en: "Email.", zh: "邮箱" },
     yourMessage: { en: "Message.", zh: "留言" },
     all: { en: "All", zh: "全部" },
+    animation: { en: "Animation", zh: "动画" },
+    comingSoon: { en: "Coming soon.", zh: "敬请期待。" },
     filter: { en: "Filter by category", zh: "按类别筛选" },
     mailBefore: { en: "Email me directly at ", zh: "可直接发邮件至 " },
     mailAfter: { en: " or fill in the form below.", zh: "，或填写下方表单。" },

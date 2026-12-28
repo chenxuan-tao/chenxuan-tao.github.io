@@ -430,7 +430,9 @@
   // The Work page's categories. The choice is kept while people open a piece and come back.
   let shownType = "";
   function workFilter(grid) {
-    const types = new Map(P.map((p) => [p.type.en, p.type]));
+    // Categories come from the works, plus Animation, which is shown before it has any
+    const types = new Map([...P.map((p) => [p.type.en, p.type]), [W.animation.en, W.animation]]);
+    const empty = el("p", { className: "empty", textContent: t(W.comingSoon) });
     const buttons = ["", ...types.keys()].map((key) => {
       const b = el("button", { type: "button", textContent: t(key ? types.get(key) : W.all) });
       b.onclick = () => { shownType = key; apply(); };
@@ -439,9 +441,10 @@
     const apply = () => {
       for (const [key, b] of buttons) b.setAttribute("aria-pressed", key === shownType);
       grid.querySelectorAll("a").forEach((a, i) => { a.hidden = !!shownType && P[i].type.en !== shownType; });
+      empty.hidden = !shownType || P.some((p) => p.type.en === shownType);
     };
     apply();
-    const bar = el("div", { className: "filter" }, ...buttons.map(([, b]) => b));
+    const bar = el("div", { className: "filter" }, ...buttons.map(([, b]) => b), empty);
     bar.setAttribute("role", "group");
     bar.setAttribute("aria-label", t(W.filter));
     return bar;
