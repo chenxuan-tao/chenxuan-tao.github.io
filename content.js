@@ -26,7 +26,7 @@ const CONTENT = {
   jobTitle: { en: "Biomedical\ncommunicator.", zh: "生物医学\n传播者。" },
 
   tagline: {
-    en: "Communicate\ncomplex scientific concept,\nIn approachable ways",
+    en: "Communicate\ncomplex scientific concepts,\nIn approachable ways",
     zh: "以易懂的方式\n传达复杂的\n科学概念",
   },
 

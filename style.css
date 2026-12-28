@@ -307,3 +307,9 @@ html:has(.viewer[open]) { overflow: hidden; }
 
 /* Project title: the right edge of its box sits on the centre line (wide screens) */
 @media (min-width: 1001px) { .project header { width: calc(100% - (100% - 2 * var(--gap)) / 6); } }
+
+/* Home page: larger work title on computers */
+@media (min-width: 1001px) {
+  .label { grid-column: 2 / span 3; }
+  .label h2 { font-size: clamp(28px, 2.4vw, 42px); line-height: 1.15; letter-spacing: .04em; margin-bottom: 8px; }
+}
