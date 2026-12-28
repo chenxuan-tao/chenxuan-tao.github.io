@@ -264,7 +264,6 @@ const CONTENT = {
     {
       // In progress: shown on Home and Work, with no page of its own yet
       id: "robotic-prostatectomy",
-      hidden: true,  // not shown for now: delete this line to bring it back
       soon: true,
       title: { en: "Robotic-Assisted Radical Prostatectomy", zh: "机器人辅助根治性前列腺切除术" },
       description: { en: "A surgical illustration series", zh: "一组手术插画" },
@@ -276,7 +275,6 @@ const CONTENT = {
     {
       // In progress: shown on Home and Work, with no page of its own yet
       id: "mrp-ai-visualization",
-      hidden: true,  // not shown for now: delete this line to bring it back
       soon: true,
       title: { en: "Transparency, Trust and Ethics of AI in Medical Visualization", zh: "医学可视化中人工智能的透明度、信任与伦理" },
       description: { en: "Master’s Research Project", zh: "硕士研究项目" },
@@ -288,7 +286,6 @@ const CONTENT = {
     {
       // In progress: shown on Home and Work, with no page of its own yet
       id: "catfe",
-      hidden: true,  // not shown for now: delete this line to bring it back
       soon: true,
       veil: { en: "Construction in Progress", zh: "建设中" },
       title: { en: "Catfé", zh: "Catfé" },
