@@ -458,6 +458,9 @@ html:has(.viewer[open]) { overflow: hidden; }
 .stagger .frame.filled img { height: auto; }
 .stagger .frame.filled:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; margin-top: 41%; }
 .stagger .frame.filled:nth-child(3) { grid-row: 2; margin-top: 12.4%; }
+/* Four pictures: the fourth sits below the second */
+.stagger.of-4 .frame.filled:nth-child(3) { grid-row: 2 / span 2; }
+.stagger.of-4 .frame.filled:nth-child(4) { grid-column: 2; grid-row: 3; margin-top: 12.4%; }
 /* Wide screens: the block is centred and ends where "Work" begins */
 @media (min-width: 1001px) { .process-step { --side: 203px; --out: 34px; --v: 75px; padding-inline: var(--side); } }
 @media (max-width: 700px) {
@@ -474,3 +477,5 @@ html:has(.viewer[open]) { overflow: hidden; }
 .who .given { font-size: clamp(16px, 2.4vw, 40px); line-height: 1.2; letter-spacing: .055em; font-weight: 300; margin-bottom: 4px; }
 /* Process pictures at 80% of the block, centred (phones keep the full width) */
 @media (min-width: 701px) { .stagger { width: 80%; margin-inline: auto; } }
+/* A single page among two-page spreads: half the column wide, so its height matches theirs */
+.stagger .frame.filled img[src*="-style-3"] { width: 50%; margin-inline: 0 auto; }

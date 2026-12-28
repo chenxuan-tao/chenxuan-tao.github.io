@@ -148,7 +148,33 @@ const CONTENT = {
       image: "images/visuomotor-coordination.jpg",
       imageSmall: "images/visuomotor-coordination-small.jpg",
       video: "",
-      process: [],
+      process: [
+        {
+          label: { en: "Style Sheet", zh: "风格指南" },
+          text: {
+            en: "The style guide and page template set the grid, typography, colour palette, icons and illustration style, keeping this spread consistent with the rest of the book.",
+            zh: "风格指南与页面模板确定了网格、字体、色板、图标和插画风格，使这一跨页与全书保持一致。",
+          },
+          images: [
+          "images/visuomotor-coordination-style-1.jpg",
+          "images/visuomotor-coordination-style-2.jpg",
+          "images/visuomotor-coordination-style-3.jpg",
+          ],
+        },
+        {
+          label: { en: "Work Process", zh: "制作过程" },
+          text: {
+            en: "From thumbnail to layout, sketch and rendering, the spread takes shape as the batter, brain pathways and exercise icons are refined and the text is tightened.",
+            zh: "从缩略草图、版面布局、线稿到上色渲染，跨页逐步成形：击球手、脑部通路和训练图标不断细化，文字也更加精炼。",
+          },
+          images: [
+          "images/visuomotor-coordination-work-1.jpg",
+          "images/visuomotor-coordination-work-2.jpg",
+          "images/visuomotor-coordination-work-3.jpg",
+          "images/visuomotor-coordination-work-4.jpg",
+          ],
+        },
+      ],
     },
     {
       id: "long-term-complications",
