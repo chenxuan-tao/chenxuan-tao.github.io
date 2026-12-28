@@ -427,6 +427,26 @@
         el("a", { href: `#${after.id}`, textContent: t(W.next) + t(after.title) })));
   }
 
+  // The Work page's categories. The choice is kept while people open a piece and come back.
+  let shownType = "";
+  function workFilter(grid) {
+    const types = new Map(P.map((p) => [p.type.en, p.type]));
+    const buttons = ["", ...types.keys()].map((key) => {
+      const b = el("button", { type: "button", textContent: t(key ? types.get(key) : W.all) });
+      b.onclick = () => { shownType = key; apply(); };
+      return [key, b];
+    });
+    const apply = () => {
+      for (const [key, b] of buttons) b.setAttribute("aria-pressed", key === shownType);
+      grid.querySelectorAll("a").forEach((a, i) => { a.hidden = !!shownType && P[i].type.en !== shownType; });
+    };
+    apply();
+    const bar = el("div", { className: "filter" }, ...buttons.map(([, b]) => b));
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", t(W.filter));
+    return bar;
+  }
+
   function workGrid() {
     return el("div", { className: "work" }, ...P.map((p) => {
       const a = el("a", { href: `#${p.id}` }, frame(p));
@@ -556,7 +576,7 @@
     toTop.setAttribute("aria-label", t(W.backToTop));
     page.replaceChildren();
     if (p) page.append(el("div", { className: "scroller" }, projectPage(p), toTop));
-    if (id === "work") page.append(el("h1", { className: "sr", textContent: t(s.title) }), el("div", { className: "scroller" }, workGrid(), toTop));
+    if (id === "work") page.append(el("h1", { className: "sr", textContent: t(s.title) }), el("div", { className: "scroller" }, ...((grid) => [workFilter(grid), grid])(workGrid()), toTop));
     const sheet = !p && s && (id === "about" ? aboutSheet : id === "contact" ? contactSheet : null);
     page.classList.toggle("sheet-page", !!sheet);
     if (sheet) page.append(sheet(s), foot());

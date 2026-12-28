@@ -143,6 +143,12 @@ button .i-play, .paused .i-pause { display: none; }
 /* Work: change the 2 for more columns, and the gap for more space between pieces */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
+/* The categories above the grid, underlined like the menu */
+.filter { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 16px; }
+.filter button { width: auto; height: auto; margin: 0; white-space: nowrap; line-height: 1.4; background: none; border: 0; padding: 6px 0; color: inherit; font: inherit; font-size: 14px; letter-spacing: .08em; cursor: pointer; border-bottom: 1px solid transparent; }
+.filter button[aria-pressed="true"] { border-bottom-color: currentColor; font-weight: 700; }
+.work a[hidden] { display: none; }
+
 /* Back to top: stays in view while scrolling and stops above the page's last row */
 .scroller { position: relative; }
 #to-top {
