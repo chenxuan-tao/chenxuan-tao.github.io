@@ -439,13 +439,16 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 /* Process steps, placed as in the mockup (positions are shares of the width) */
-.process-step { --side: 0px; --out: 12px; --tick: clamp(90px, 14.4vw, 208px); position: relative; grid-column: 1 / -1; padding-block: 48px 44px; }
+.process-step { --side: 0px; --out: 12px; --v: 12px; --tick: clamp(90px, 14.4vw, 208px); position: relative; grid-column: 1 / -1; padding-block: 48px 44px; }
 .process-step:first-of-type, .process-step:not(.process-step ~ .process-step) { margin-top: 72px; }
-/* The rule between steps: from the left edge of the page to just past the block */
-.process-step::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--edge-x)); right: calc(var(--side) - var(--out)); border-top: 1px solid var(--ink); }
-.process-step:not(:has(~ .process-step))::before { bottom: 0; border-bottom: 1px solid var(--ink); }
-/* The upright rule on the left: one stretch below each rule and one above the next */
-.process-step::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; left: calc(var(--side) - var(--out)); background: linear-gradient(var(--ink), var(--ink)) top / 1px var(--tick) no-repeat, linear-gradient(var(--ink), var(--ink)) bottom / 1px var(--tick) no-repeat; }
+/* Rules between steps only (none before the first or after the last), alternating sides.
+   Right: a rule to the right edge of the page, crossed by an upright past the block.
+   Left: a plain rule from the left edge of the page */
+.rule-left::before, .rule-right::before { content: ""; position: absolute; top: 0; border-top: 1px solid var(--ink); }
+.rule-right::after { content: ""; position: absolute; top: 0; width: 1px; height: var(--tick); background: var(--ink); }
+.rule-left::before { left: calc(-1 * var(--edge-x)); right: calc(var(--side) - var(--out)); }
+.rule-right::before { left: calc(var(--side) + (100% - 2 * var(--side)) * .56); right: calc(-1 * var(--edge-x)); }
+.rule-right::after { right: calc(var(--side) - var(--v)); top: -40px; height: calc(var(--tick) + 40px); }
 .process-step h2 { font-size: var(--h); }
 .process-step p { margin-top: 20px; }
 /* Pictures: two columns, stepped. A rule runs from the block to the edge of the page
@@ -456,8 +459,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .stagger .frame.filled:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; margin-top: 41%; }
 .stagger .frame.filled:nth-child(3) { grid-row: 2; margin-top: 12.4%; }
 /* Wide screens: the block is centred and ends where "Work" begins */
-@media (min-width: 1001px) { .process-step { --side: 203px; --out: 34px; padding-inline: var(--side); }
-  .process-step::after { left: calc(var(--side) - 75px); } }
+@media (min-width: 1001px) { .process-step { --side: 203px; --out: 34px; --v: 75px; padding-inline: var(--side); } }
 @media (max-width: 700px) {
   .process-step { padding-block: 32px 30px; }
   .stagger { margin-top: 28px; }

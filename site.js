@@ -417,7 +417,7 @@
       list("facts", "audience", "medium", "date"),
       ...(t(p.about) ? [el("section", { className: "about" }, el("h2", { textContent: t(W.about) }), el("p", { textContent: t(p.about) }))] : []),
       // Each process step: heading, a short text, then the pictures, staggered
-      ...(p.process || []).map((s) => el("section", { className: "process-step" },
+      ...(p.process || []).map((s, i) => el("section", { className: `process-step${i ? (i % 2 ? " rule-right" : " rule-left") : ""}` },
         el("h2", { textContent: t(s.label) + t({ en: ":", zh: "：" }) }),
         ...(s.text && t(s.text) ? [el("p", { textContent: t(s.text) })] : []),
         el("div", { className: `stagger of-${s.images.length}` }, ...s.images.map((image) => frame({ image }, t(s.label)))))),
