@@ -199,6 +199,23 @@ const CONTENT = {
       video: "",
       process: [],
     },
+    {
+      id: "orbital-blowout",
+      title: {"en": "Orbital Blowout Trauma in Martial Arts", "zh": "武术运动中的眼眶爆裂性损伤"},
+      description: {"en": "An editorial piece showing the mechanism of an eye injury in a martial arts event", "zh": "呈现一场武术赛事中眼部创伤受伤机制的编辑插画"},
+      type: {"en": "Illustration", "zh": "插画"},
+      courseCode: "MSc 2002",
+      instructor: "Stephen Mader",
+      audience: {"en": "Lay Audience, Jury and the Court", "zh": "普通受众、陪审团与法庭"},
+      medium: "Artstudio Pro, Adobe Illustrator",
+      date: "2026",
+      about: {"en": "This exhibit explains how an elbow strike in a Muay Thai bout ruptured the globe and fractured the orbital floor and medial wall. A group project with Laura Wu, Angela Yuan, and Sabrina Viloria Medina; my role was the illustration.", "zh": "本展示图解释泰拳比赛中的一记肘击如何造成眼球破裂，以及眶底和内侧壁骨折。本作品为小组项目，组员为 Laura Wu、Angela Yuan 和 Sabrina Viloria Medina；我负责插画绘制。"},
+      image: "images/orbital-blowout.jpg",
+      imageSmall: "images/orbital-blowout-small.jpg",
+      focus: "30% center",
+      video: "",
+      process: [],
+    },
   ],
 
   // Work shows every piece in a grid. About and Contact are simple stand-ins for now.
