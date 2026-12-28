@@ -183,7 +183,7 @@
   const veil = (a, p) => {
     if (!p.soon) return a;
     a.classList.add("soon");
-    a.dataset.soon = t(p.veil || W.inProgress);
+    a.dataset.soon = t(W.inProgress);
     return a;
   };
   let unveil = 0;

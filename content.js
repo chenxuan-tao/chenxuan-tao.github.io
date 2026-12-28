@@ -261,6 +261,19 @@ const CONTENT = {
       video: "",
       process: [],
     },
+    /* Placeholder template. Copy the block below, outside this comment, and fill it in.
+       It shows on Home and Work, a click says "Construction in Progress", and it has no page.
+    {
+      id: "my-new-work",
+      soon: true,
+      title: { en: "Title", zh: "标题" },
+      description: { en: "One short line", zh: "一句话简介" },
+      type: { en: "Animation", zh: "动画" },
+      image: "images/my-new-work.jpg",              (2400px wide)
+      imageSmall: "images/my-new-work-small.jpg",   (1600px wide)
+      video: "",
+    },
+    */
     {
       // In progress: shown on Home and Work, with no page of its own yet
       id: "robotic-prostatectomy",
@@ -287,7 +300,6 @@ const CONTENT = {
       // In progress: shown on Home and Work, with no page of its own yet
       id: "catfe",
       soon: true,
-      veil: { en: "Construction in Progress", zh: "建设中" },
       title: { en: "Catfé", zh: "Catfé" },
       description: { en: "An animation about caffeine", zh: "一部关于咖啡因的动画" },
       type: { en: "Animation", zh: "动画" },
@@ -356,7 +368,7 @@ const CONTENT = {
     animation: { en: "Animation", zh: "动画" },
     interactivity: { en: "Interactivity", zh: "交互" },
     research: { en: "Research", zh: "研究" },
-    inProgress: { en: "In Progress", zh: "进行中" },
+    inProgress: { en: "Construction in Progress", zh: "建设中" },
     comingSoon: { en: "Coming soon.", zh: "敬请期待。" },
     filter: { en: "Filter by category", zh: "按类别筛选" },
     mailBefore: { en: "Email me directly at ", zh: "可直接发邮件至 " },
