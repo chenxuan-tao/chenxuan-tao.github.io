@@ -416,9 +416,11 @@
       ...(p.image && !p.video ? [fullSizeButton(p, hero)] : []),
       list("facts", "audience", "medium", "date"),
       ...(t(p.about) ? [el("section", { className: "about" }, el("h2", { textContent: t(W.about) }), el("p", { textContent: t(p.about) }))] : []),
-      ...(p.process || []).flatMap((s, k) => [
-        el("div", { className: "step" }, ...(k ? [] : [el("h2", { textContent: t(W.process) })]), el("p", { textContent: t(s.label) })),
-        el("div", { className: "images" }, ...s.images.map((image) => frame({ image }, t(s.label))))]),
+      // Each process step: heading, a short text, then the pictures, staggered
+      ...(p.process || []).map((s) => el("section", { className: "process-step" },
+        el("h2", { textContent: t(s.label) + t({ en: ":", zh: "：" }) }),
+        ...(s.text && t(s.text) ? [el("p", { textContent: t(s.text) })] : []),
+        el("div", { className: `stagger of-${s.images.length}` }, ...s.images.map((image) => frame({ image }, t(s.label)))))),
       el("nav", { className: "pager", ariaLabel: t(C.pages.work.title) },
         el("a", { href: `#${before.id}`, textContent: t(W.previous) + t(before.title) }),
         el("a", { href: `#${after.id}`, textContent: t(W.next) + t(after.title) })));
