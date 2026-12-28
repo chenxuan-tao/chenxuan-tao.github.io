@@ -164,12 +164,12 @@ const CONTENT = {
         {
           label: { en: "Work Process", zh: "制作过程" },
           text: {
-            en: "From thumbnail to layout, sketch and rendering, the spread takes shape as the batter, brain pathways and exercise icons are refined and the text is tightened.",
-            zh: "从缩略草图、版面布局、线稿到上色渲染，跨页逐步成形：击球手、脑部通路和训练图标不断细化，文字也更加精炼。",
+            en: "From layout to thumbnail, sketch and rendering, the spread takes shape as the batter, brain pathways and exercise icons are refined and the text is tightened.",
+            zh: "从版面布局、缩略草图、线稿到上色渲染，跨页逐步成形：击球手、脑部通路和训练图标不断细化，文字也更加精炼。",
           },
           images: [
-          "images/visuomotor-coordination-work-1.jpg",
           "images/visuomotor-coordination-work-2.jpg",
+          "images/visuomotor-coordination-work-1.jpg",
           "images/visuomotor-coordination-work-3.jpg",
           "images/visuomotor-coordination-work-4.jpg",
           ],
