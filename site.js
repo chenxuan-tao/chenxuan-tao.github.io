@@ -513,7 +513,9 @@
   function contactSheet(s) {
     return el("div", { className: "sheet contact-sheet" },
       sideRole(),
-      el("div", { className: "sheet-left" }, contactForm()),
+      el("div", { className: "sheet-left" },
+        el("p", { className: "mail" }, t(W.mailBefore), el("a", { href: "mailto:chxtao8@gmail.com", textContent: "chxtao8@gmail.com" }), t(W.mailAfter)),
+        contactForm()),
       el("div", { className: "sheet-right" },
         el("p", { className: "kicker", textContent: t(s.kicker) }),
         el("h1", { textContent: t(s.headline) }),

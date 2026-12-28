@@ -372,6 +372,10 @@ html:has(.viewer[open]) { overflow: hidden; }
 .spare { white-space: pre-line; letter-spacing: .03em; }
 .about-sheet img { display: block; height: auto; aspect-ratio: 1; }
 .contact-sheet ul { list-style: disc; font-weight: 700; letter-spacing: .03em; }
+/* The line above the Contact form */
+.mail { font-size: 13px; line-height: 1.3; letter-spacing: .03em; }
+.mail a { text-decoration: underline; text-underline-offset: 3px; }
+.sheet-left .mail + .touch.full { margin-top: 0; }
 .touch.full { display: grid; grid-template-columns: 1fr 1fr; contain: none; }
 .touch.full input, .touch.full textarea { margin: 0; }
 .touch.full > :nth-child(n+3) { grid-column: 1 / -1; }
@@ -401,6 +405,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .sheet .school:nth-of-type(3) { top: calc(234 * var(--y)); }
   .sheet .bio { top: calc(288 * var(--y)); width: max(calc(385 * var(--u)), 440px); font-size: max(13px, calc(10 * var(--u))); line-height: 1.25; }
   .sheet ul { top: calc(316 * var(--y)); padding-left: calc(16 * var(--u)); font-size: max(13px, calc(11.3 * var(--u))); line-height: calc(25 * var(--u)); }
+  .sheet .mail { position: absolute; left: var(--left); top: calc(128 * var(--y)); translate: 0 -100%; width: calc(265 * var(--u)); padding-left: calc(8 * var(--u)); font-size: max(12px, calc(10 * var(--u))); }
   .sheet .touch.full { position: absolute; left: var(--left); top: calc(137 * var(--y)); width: calc(265 * var(--u)); gap: calc(13 * var(--y)) calc(18 * var(--u)); }
   .touch.full input { height: calc(30 * var(--y)); padding: 0 calc(8 * var(--u)); font-size: max(13px, calc(10 * var(--u))); }
   .touch.full textarea { height: calc(189 * var(--y)); padding: calc(10 * var(--u)) calc(8 * var(--u)); resize: none; font-size: max(13px, calc(10 * var(--u))); }
@@ -429,6 +434,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .sheet .kicker { font-size: 18px; margin-bottom: 8px; }
   .sheet h1 { font-size: 32px; line-height: 1.18; margin-bottom: 24px; }
   .contact-sheet ul { padding-left: 18px; }
+  .sheet-left .mail { margin-bottom: 14px; }
   .contact-sheet li { margin-bottom: 12px; }
   .touch.full { gap: 14px; }
   .touch.full textarea { height: 186px; }
