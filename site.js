@@ -460,6 +460,70 @@
     return form;
   }
 
+  // About and Contact: their own two-column sheets
+  const sideRole = () => el("p", { className: "side-role", textContent: t(C.jobTitle) });
+  const foot = () => el("section", { className: "foot" }, el("p", { className: "tagline", textContent: t(C.tagline) }), icons);
+  const draft = {};
+  function contactForm() {
+    const field = (tag, name, label, extra) => {
+      const f = el(tag, { id: `contact-${name}`, name, value: draft[name] || "", placeholder: t(label), ariaLabel: t(label), ...extra });
+      f.oninput = () => { draft[name] = f.value; };
+      return f;
+    };
+    const send = el("button", { type: "submit", textContent: t(W.send) }), status = el("output");
+    const form = el("form", { className: "touch full" },
+      field("input", "first_name", W.firstName, { autocomplete: "given-name" }),
+      field("input", "last_name", W.lastName, { autocomplete: "family-name" }),
+      field("input", "subject", W.subject, { required: true }),
+      field("input", "email", W.emailRequired, { type: "email", autocomplete: "email", required: true }),
+      field("textarea", "message", W.messageRequired, { required: true }),
+      el("div", {}, send, status));
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!C.formUrl) { status.textContent = t(W.notConnected); return; }
+      send.disabled = true;
+      status.textContent = t(W.sending);
+      let ok = false;
+      try {
+        ok = (await fetch(C.formUrl, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })).ok;
+      } catch {}
+      send.disabled = false;
+      status.textContent = t(ok ? W.sent : W.notSent);
+      if (ok) { form.reset(); for (const k in draft) delete draft[k]; for (const f of form.querySelectorAll("input, textarea")) f.value = ""; }
+    };
+    return form;
+  }
+  function aboutSheet(s) {
+    return el("div", { className: "sheet about-sheet" },
+      sideRole(),
+      el("div", { className: "sheet-left" },
+        el("img", { src: s.photo, alt: t(s.name), width: 900, height: 900 }),
+        el("p", { className: "spare", textContent: t(s.spare) })),
+      el("div", { className: "sheet-right" },
+        el("p", { className: "kicker", textContent: t(s.kicker) }),
+        el("h1", { textContent: t(s.name) }),
+        ...s.education.map((e) => el("p", { className: "school" }, el("strong", { textContent: t(e.degree) }), el("span", { textContent: t(e.school) }))),
+        el("p", { className: "bio", textContent: t(s.intro) })));
+  }
+  function contactSheet(s) {
+    return el("div", { className: "sheet contact-sheet" },
+      sideRole(),
+      el("div", { className: "sheet-left" }, contactForm()),
+      el("div", { className: "sheet-right" },
+        el("p", { className: "kicker", textContent: t(s.kicker) }),
+        el("h1", { textContent: t(s.headline) }),
+        el("ul", {}, ...s.services.map((x) => el("li", { textContent: t(x) })))));
+  }
+
+  function alignSheet() {
+    const sheet = page.querySelector(".sheet"), name = $(".top .name");
+    if (!sheet) return;
+    const right = name.getBoundingClientRect().right - parseFloat(getComputedStyle(name).letterSpacing || 0);
+    sheet.style.setProperty("--logo", `${right - sheet.getBoundingClientRect().left}px`);
+  }
+  document.fonts.ready.then(alignSheet);
+  addEventListener("resize", alignSheet);
+
   // The last section of every page but the main one: form, page links, slogan and the main page's icons
   const icons = $(".corner");
   const endRow = () => el("section", { className: "end intro grid" },
@@ -486,8 +550,11 @@
     page.replaceChildren();
     if (p) page.append(el("div", { className: "scroller" }, projectPage(p), toTop));
     if (id === "work") page.append(el("h1", { className: "sr", textContent: t(s.title) }), el("div", { className: "scroller" }, workGrid(), toTop));
-    else if (s) page.append(el("h1", { textContent: t(s.title) }), el("p", { textContent: t(s.text) }));
-    if (!onHome) page.append(endRow());
+    const sheet = !p && s && (id === "about" ? aboutSheet : id === "contact" ? contactSheet : null);
+    page.classList.toggle("sheet-page", !!sheet);
+    if (sheet) page.append(sheet(s), foot());
+    else if (!onHome) page.append(endRow());
+    if (sheet) alignSheet();
     const site = `${t(C.firstName)} ${t(C.lastName)}`;
     document.title = p || s ? `${t((p || s).title)} | ${site}` : `${site} ${t(W.portfolio)}`;
     for (const a of document.querySelectorAll(".top .home-link, .top nav a")) {

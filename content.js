@@ -226,8 +226,37 @@ const CONTENT = {
   // Work shows every piece in a grid. About and Contact are simple stand-ins for now.
   pages: {
     work: { title: { en: "Work", zh: "作品" } },
-    about: { title: { en: "About", zh: "关于" }, text: { en: "A short introduction will go here.", zh: "这里将放一段简短的介绍。" } },
-    contact: { title: { en: "Contact", zh: "联系" }, text: { en: "Contact details will go here.", zh: "这里将放联系方式。" } },
+    about: {
+      title: { en: "About", zh: "关于" },
+      kicker: { en: "About me", zh: "关于我" },
+      name: { en: "Chenxuan Tao", zh: "Chenxuan Tao" },
+      photo: "images/portrait.jpg",
+      education: [
+        { degree: { en: "BSc in Sport Rehabilitation,", zh: "运动康复理学学士，" }, school: { en: "Beijing Sport University, China", zh: "北京体育大学" } },
+        { degree: { en: "MSc in Biomedical Communications,", zh: "生物医学传播理学硕士，" }, school: { en: "University of Toronto, Canada (expected 2027)", zh: "加拿大多伦多大学（预计 2027 年毕业）" } },
+      ],
+      intro: {
+        en: "Hi, my name is Chenxuan. I’m a medical illustrator with a clinical background as a physiotherapist specializing in sports medicine. I’m passionate about communicating complex scientific concepts through multimedia.\n\nI’m particularly interested in creating patient education materials and developing interactive digital health tools for clinical settings.",
+        zh: "你好，我是 Chenxuan，一名医学插画师，曾是专注运动医学的物理治疗师。我热衷于用多媒体方式传达复杂的科学概念。\n\n我尤其关注患者教育材料，以及面向临床场景的互动式数字健康工具。",
+      },
+      spare: {
+        en: "In my spare time, I’m usually at the gym or trying a new sport.\nI love cooking and enjoy all kinds of food (except insects).\nI also love travelling and exploring the world.",
+        zh: "工作之外，我常在健身房，或尝试新的运动。\n我喜欢做饭，也爱各种美食（昆虫除外）。\n我还喜欢旅行，探索世界。",
+      },
+    },
+    contact: {
+      title: { en: "Contact", zh: "联系" },
+      kicker: { en: "Contact", zh: "联系" },
+      headline: { en: "Turning Your\nIdeas into\nVisuals.", zh: "把你的想法\n变成画面。" },
+      services: [
+        { en: "Biomedical Illustration", zh: "生物医学插画" },
+        { en: "Information & Data Visualization", zh: "信息与数据可视化" },
+        { en: "Science Communication", zh: "科学传播" },
+        { en: "3D Modelling", zh: "三维建模" },
+        { en: "Medical Animation (2D & 3D)", zh: "医学动画（二维与三维）" },
+        { en: "Interactive Media", zh: "互动媒体" },
+      ],
+    },
   },
 
   // Menu and small labels
@@ -248,6 +277,11 @@ const CONTENT = {
     touch: { en: "Get connected for more information.", zh: "保持联系，了解更多。" },
     yourEmail: { en: "Email.com", zh: "邮箱" },
     yourMessage: { en: "Message.", zh: "留言" },
+    firstName: { en: "First Name.", zh: "名" },
+    lastName: { en: "Last Name.", zh: "姓" },
+    subject: { en: "Subject. (Required)", zh: "主题（必填）" },
+    emailRequired: { en: "Email. (Required)", zh: "邮箱（必填）" },
+    messageRequired: { en: "Message. (Required)", zh: "留言（必填）" },
     send: { en: "Send", zh: "发送" },
     sending: { en: "Sending…", zh: "发送中…" },
     sent: { en: "Thank you, your message was sent.", zh: "谢谢，你的留言已发送。" },
