@@ -132,7 +132,7 @@ const CONTENT = {
     },
     {
       id: "mend-the-dance",
-      title: {"en": "Editorial Cover: Mend the Dance", "zh": "专题封面：修复舞步"},
+      title: {"en": "First Genetic Therapy for Huntington’s Disease", "zh": "首个亨廷顿病基因治疗"},
       description: {"en": "An editorial cover showing the first gene therapy for Huntington's disease", "zh": "呈现首个亨廷顿病基因治疗的杂志专题封面"},
       type: {"en": "3D Modeling", "zh": "3D 建模"},
       courseCode: "MSc 2003",
