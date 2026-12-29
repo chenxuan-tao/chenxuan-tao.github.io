@@ -243,7 +243,7 @@ const CONTENT = {
       // Home and Work show this cover instead of the card itself
       cover: "images/sci-card-psilocybin-cover.jpg",
       coverSmall: "images/sci-card-psilocybin-cover-small.jpg",
-      focus: "center 34%",
+      focus: "center 58%",
       video: "",
       process: [],
     },
