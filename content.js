@@ -240,7 +240,10 @@ const CONTENT = {
       about: {"en": "An individual Sci-Card project. Psilocybin mushrooms have a long ritual history and are now studied for depression and post-traumatic stress disorder; open questions remain.", "zh": "个人 Sci-Card 项目。裸盖菇素蘑菇在仪式中的使用历史悠久，如今正被研究用于抑郁症和创伤后应激障碍，仍有许多问题尚无定论。"},
       image: "images/sci-card-psilocybin.jpg",
       imageSmall: "images/sci-card-psilocybin-small.jpg",
-      focus: "center 35%",
+      // Home and Work show this cover instead of the card itself
+      cover: "images/sci-card-psilocybin-cover.jpg",
+      coverSmall: "images/sci-card-psilocybin-cover-small.jpg",
+      focus: "center 24%",
       video: "",
       process: [],
     },

@@ -29,6 +29,9 @@
     return f;
   };
 
+  // Home and Work may use a separate "cover" picture for a work
+  const thumb = (p) => p.cover ? { ...p, image: p.cover, imageSmall: p.coverSmall } : p;
+
   // Makes the artwork harder to save: no right-click menu, no dragging it out of the page.
   // This discourages copying but can't prevent it, so only web-size images belong in "images".
   for (const type of ["contextmenu", "dragstart"]) {
@@ -199,7 +202,7 @@
   });
 
   const pieces = slots.map((p, i) => {
-    const a = el("a", { className: "piece", href: `#${p.id}`, draggable: false }, frame(p));
+    const a = el("a", { className: "piece", href: `#${p.id}`, draggable: false }, frame(thumb(p)));
     if (i >= P.length) { a.tabIndex = -1; a.setAttribute("aria-hidden", "true"); }
     a.addEventListener("focus", () => { if (a.matches(":focus-visible")) go(nearest(i)); });
     row.append(veil(a, p));
@@ -472,7 +475,7 @@
 
   function workGrid() {
     return el("div", { className: "work" }, ...P.map((p) => {
-      const a = el("a", { href: `#${p.id}` }, frame(p));
+      const a = el("a", { href: `#${p.id}` }, frame(thumb(p)));
       a.setAttribute("aria-label", `${t(p.title)}, ${t(p.type)}`);
       const v = a.querySelector("video");
       if (v && !still.matches) v.autoplay = true;
