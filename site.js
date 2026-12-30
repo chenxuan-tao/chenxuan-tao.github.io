@@ -133,8 +133,8 @@
     const thick = Math.max(1, Math.round(bar.thick * parseFloat(css.fontSize) * px)) / px;
     document.documentElement.style.setProperty("--line", `${thick}px`);
   }
-  addEventListener("resize", () => { matchLine(); if (onHome) drawRule(); });
-  document.fonts.ready.then(() => { barFont = ""; matchLine(); if (onHome) drawRule(); });
+  addEventListener("resize", () => { matchLine(); if (onHome) measure(); });
+  document.fonts.ready.then(() => { barFont = ""; matchLine(); if (onHome) measure(); });
 
   // Phones: the menu button opens the page links over the whole screen
   const top = $(".top"), menu = $("#menu");
@@ -253,7 +253,34 @@
     swap = setTimeout(write, 200);
   }
 
-  function measure() {
+  // Wide, short windows: the slogan and icons sit above the name and would run into the pictures.
+  // Give them room by tightening the top and bottom margins, then the title, then the side margins.
+  // The margins are set for the whole site, so the menu doesn't move between pages.
+  function fit() {
+    const root = document.documentElement, set = (k, v) => root.style.setProperty(k, `${v}px`);
+    root.style.removeProperty("--edge-x");
+    root.style.removeProperty("--edge-y");
+    home.classList.remove("tight");
+    layRow();
+    if (!matchMedia("(min-width: 1001px)").matches) return;
+    const box = (s) => $(s).getBoundingClientRect();
+    const short = () => {
+      const r = row.getBoundingClientRect(), small = (unit - gap) * 11 / 17;
+      return Math.ceil(Math.max(r.bottom + 12 - box(".home .tagline").top, r.top + (r.height + small) / 2 + 8 - box(".home .corner").top));
+    };
+    let need = short();
+    if (need <= 0) return;
+    // The row sits halfway between the menu and the name, so it gains one margin's change, not two
+    set("--edge-y", Math.max(24, parseFloat(getComputedStyle(document.body).paddingTop) - need - 1));
+    layRow();
+    if (short() > 0) { home.classList.add("tight"); layRow(); }
+    for (let x = parseFloat(getComputedStyle(document.body).paddingLeft) + 8; short() > 0 && innerWidth - 2 * x > 840; x += 8) {
+      set("--edge-x", x);
+      layRow();
+    }
+  }
+
+  function layRow() {
     const s = getComputedStyle(document.documentElement);
     cols = +s.getPropertyValue("--cols");
     gap = parseFloat(s.getPropertyValue("--gap"));
@@ -270,7 +297,12 @@
     }));
     [h2.textContent, line.textContent] = now;
     label.style.minHeight = `${tallest}px`;
+  }
+
+  function measure() {
+    fit();
     draw();
+    matchLine();
     drawRule();
   }
 
@@ -608,6 +640,18 @@
   const scrolled = () => document.body.classList.toggle("scrolled", !onHome && scrollY > 120);
   addEventListener("scroll", scrolled, { passive: true });
 
+  const seen = new IntersectionObserver((list) => {
+    for (const e of list) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -40px 0px" });
+  function reveal() {
+    seen.disconnect();
+    if (still.matches) return;
+    for (const x of page.querySelectorAll(".project > :not(header, .course, .hero), .work a, .end")) {
+      x.classList.add("reveal");
+      seen.observe(x);
+    }
+  }
+
   function render(id) {
     const p = P.find((q) => q.id === id && !q.soon), s = !p && Object.hasOwn(C.pages, id) && C.pages[id];
     onHome = !p && !s;
@@ -627,6 +671,7 @@
     if (sheet) page.append(sheet(s), foot());
     else if (!onHome) page.append(endRow());
     if (sheet) alignSheet();
+    reveal();
     const site = `${t(C.firstName)} ${t(C.lastName)}`;
     document.title = p || s ? `${t((p || s).title)} | ${site}` : `${site} ${t(W.portfolio)}`;
     for (const a of document.querySelectorAll(".top .home-link, .top nav a")) {
