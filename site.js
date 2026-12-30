@@ -420,6 +420,22 @@
     return el("button", { className: "full-size", textContent: t(W.fullSize), onclick: open });
   }
 
+  // A piece that is a website of its own: its picture and the words below it open the site
+  function siteLink(p, hero) {
+    hero.classList.add("linked");
+    hero.onclick = () => open(p.link, "_blank", "noopener");
+    return el("a", { className: "full-size", href: p.link, target: "_blank", rel: "noopener", textContent: t(W.visit) });
+  }
+
+  // The website itself, running in place of the picture. Phones are too small for it.
+  const wide = matchMedia("(min-width: 1001px)");
+  function liveSite(p) {
+    const f = el("iframe", { className: "live", src: p.embed, title: t(p.title) });
+    // Links inside it open as whole pages, not inside the box
+    f.onload = () => { for (const a of f.contentDocument?.querySelectorAll("a[href]") || []) a.target = "_top"; };
+    return f;
+  }
+
   function projectPage(p) {
     const paged = P.filter((q) => !q.soon), i = paged.indexOf(p), before = paged[mod(i - 1, paged.length)], after = paged[(i + 1) % paged.length];
     const hero = frame(p, t(p.title), "90vw");
@@ -435,8 +451,8 @@
         el("h1", { textContent: t(p.title) }),
         el("p", { className: "short", textContent: t(p.description) })),
       list("course", "courseCode", "instructor"),
-      hero,
-      ...(p.image && !p.video ? [fullSizeButton(p, hero)] : []),
+      p.embed && wide.matches ? liveSite(p) : hero,
+      ...(p.link ? [siteLink(p, hero)] : p.image && !p.video ? [fullSizeButton(p, hero)] : []),
       list("facts", "audience", "medium", "date"),
       ...(t(p.about) ? [el("section", { className: "about" }, el("h2", { textContent: t(W.about) }), el("p", { textContent: t(p.about) }))] : []),
       // Each process step: heading, a short text, then the pictures, staggered

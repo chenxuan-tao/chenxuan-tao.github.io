@@ -264,6 +264,27 @@ const CONTENT = {
       video: "",
       process: [],
     },
+    {
+      id: "tennis-injuries",
+      title: { en: "Game. Set. Hurt.", zh: "Game. Set. Hurt." },
+      description: { en: "An interactive data visualization of tennis injuries at the four Grand Slams", zh: "四大满贯网球损伤的交互式数据可视化" },
+      type: { en: "Interactivity", zh: "交互" },
+      courseCode: "MSc 2023",
+      instructor: "Jodie Jenkinson",
+      audience: { en: "Tennis Players, Coaches, Athletic Trainers / Physiotherapists", zh: "网球运动员、教练、运动防护师 / 物理治疗师" },
+      medium: "Figma, Adobe Illustrator, RAWGraphs",
+      date: "2026",
+      about: {
+        en: "Each Grand Slam is played on its own court. Game. Set. Hurt. sets the character of each surface (bounce, friction, pace, rally duration and ace rate) beside published injury data for women and men, by body region and injury type. Readers can switch between tournaments to see where injuries concentrate, as a starting point for training and prevention.",
+        zh: "四大满贯各有自己的球场。Game. Set. Hurt. 将每种场地的特性（弹跳、摩擦、球速、回合时长与发球直接得分率）与已发表的男女运动员损伤数据并置，按身体部位和损伤类型呈现。读者可以切换赛事，查看损伤集中在哪里，作为训练与预防的起点。",
+      },
+      link: "https://chenxuan-tao.github.io/Tennis-Injuries/",
+      embed: "/Tennis-Injuries/", // runs inside this page on computers; phones get the picture
+      image: "images/tennis-injuries.jpg",
+      imageSmall: "images/tennis-injuries-small.jpg",
+      video: "",
+      process: [],
+    },
     /* Placeholder template. Copy the block below, outside this comment, and fill it in.
        It shows on Home and Work, a click says "Construction in Progress", and it has no page.
     {
@@ -362,6 +383,7 @@ const CONTENT = {
     previous: { en: "Previous: ", zh: "上一个：" },
     next: { en: "Next: ", zh: "下一个：" },
     fullSize: { en: "View full size", zh: "查看大图" },
+    visit: { en: "Visit the interactive site ↗", zh: "访问交互网页 ↗" },
     close: { en: "Close", zh: "关闭" },
     touch: { en: "Get connected for more information.", zh: "保持联系，了解更多。" },
     yourSubject: { en: "Subject.", zh: "主题" },
