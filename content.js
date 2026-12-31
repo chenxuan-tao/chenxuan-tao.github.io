@@ -272,7 +272,7 @@ const CONTENT = {
       courseCode: "MSc 2023",
       instructor: "Jodie Jenkinson",
       audience: { en: "Tennis Players, Coaches, Athletic Trainers / Physiotherapists", zh: "网球运动员、教练、运动防护师 / 物理治疗师" },
-      medium: "Figma, Adobe Illustrator, RAWGraphs",
+      medium: "Figma, Adobe Illustrator, RAWGraphs, Claude Code",
       date: "2026",
       about: {
         en: "Each Grand Slam is played on its own court. Game. Set. Hurt. sets the character of each surface (bounce, friction, pace, rally duration and ace rate) beside published injury data for women and men, by body region and injury type. Readers can switch between tournaments to see where injuries concentrate, as a starting point for training and prevention.",
