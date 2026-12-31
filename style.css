@@ -487,6 +487,9 @@ html:has(.viewer[open]) { overflow: hidden; }
 /* Four pictures: the fourth sits below the second */
 .stagger.of-4 .frame.filled:nth-child(3) { grid-row: 2 / span 2; }
 .stagger.of-4 .frame.filled:nth-child(4) { grid-column: 2; grid-row: 3; margin-top: 12.4%; }
+/* Finished screens: full width, one under the other */
+.stagger .frame.filled:has(img[src*="-final-"], img[src*="-type-grid"], img[src*="-previous"]):nth-child(n) { grid-column: 1 / -1; grid-row: auto; width: 100%; margin-top: 0; }
+.stagger:has(img[src*="-final-"], img[src*="-type-grid"], img[src*="-previous"]) { row-gap: 24px; }
 /* Wide screens: the block is centred and ends where "Work" begins */
 @media (min-width: 1001px) { .process-step { --side: 203px; --out: 34px; --v: 75px; padding-inline: var(--side); } }
 @media (max-width: 700px) {
