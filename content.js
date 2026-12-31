@@ -264,27 +264,6 @@ const CONTENT = {
       video: "",
       process: [],
     },
-    {
-      id: "tennis-injuries",
-      title: { en: "Game. Set. Hurt.", zh: "Game. Set. Hurt." },
-      description: { en: "An interactive data visualization of tennis injuries at the four Grand Slams", zh: "四大满贯网球损伤的交互式数据可视化" },
-      type: { en: "Interactivity", zh: "交互" },
-      courseCode: "MSc 2023",
-      instructor: "Jodie Jenkinson",
-      audience: { en: "Tennis Players, Coaches, Athletic Trainers / Physiotherapists", zh: "网球运动员、教练、运动防护师 / 物理治疗师" },
-      medium: "Figma, Adobe Illustrator, RAWGraphs, Claude Code",
-      date: "2026",
-      about: {
-        en: "Each Grand Slam is played on its own court. Game. Set. Hurt. sets the character of each surface (bounce, friction, pace, rally duration and ace rate) beside published injury data for women and men, by body region and injury type. Readers can switch between tournaments to see where injuries concentrate, as a starting point for training and prevention.",
-        zh: "四大满贯各有自己的球场。Game. Set. Hurt. 将每种场地的特性（弹跳、摩擦、球速、回合时长与发球直接得分率）与已发表的男女运动员损伤数据并置，按身体部位和损伤类型呈现。读者可以切换赛事，查看损伤集中在哪里，作为训练与预防的起点。",
-      },
-      link: "https://chenxuan-tao.github.io/Tennis-Injuries/",
-      embed: "/Tennis-Injuries/", // runs inside this page on computers; phones get the picture
-      image: "images/tennis-injuries-aus.jpg",
-      imageSmall: "images/tennis-injuries-aus-small.jpg",
-      video: "",
-      process: [{"label": {"en": "Starting point", "zh": "起点"}, "images": ["images/tennis-injuries-previous.jpg"], "text": {"en": "The original poster was cluttered and hard to read. Decoration competed with four dense chord diagrams, and the data were not visualised clearly enough to compare tournaments.", "zh": "原版海报不清晰、杂乱，易读性不足。装饰与四张密集的弦图相互争抢，数据可视化不够到位，难以比较各赛事。"}}, {"label": {"en": "Ideation", "zh": "构思"}, "images": ["images/tennis-injuries-ideation-1.jpg", "images/tennis-injuries-ideation-2.jpg"], "text": {"en": "Wireframes borrowed the tennis court as a layout grid, placing the story and tournament details on one side and the injury data inside the court.", "zh": "线框稿以网球场作为版式网格，一侧放叙述与赛事信息，损伤数据则放进球场之中。"}}, {"label": {"en": "Color", "zh": "色彩"}, "images": ["images/tennis-injuries-color-1.jpg", "images/tennis-injuries-color-2.jpg", "images/tennis-injuries-color-3.jpg", "images/tennis-injuries-color-4.jpg"], "text": {"en": "Clay tests compared how the diagram reads on white and on a saturated field. The final system gives each Grand Slam a theme pair over two shared neutrals.", "zh": "以红土色做测试，比较图表在白底与高饱和底色上的可读性。最终每个大满贯各有一组主题色，并共用两个中性色。"}}, {"label": {"en": "Draft", "zh": "草稿"}, "images": ["images/tennis-injuries-draft-1.jpg", "images/tennis-injuries-draft-2.jpg"], "text": {"en": "Early drafts tested the tournament page and the home menu, combining a condensed title, a surface radar chart and an alluvial diagram of injuries by body region.", "zh": "早期草稿测试赛事页与首页菜单，组合了窄体标题、场地特性雷达图和按身体部位划分损伤的冲积图。"}}, {"label": {"en": "Typography", "zh": "字体"}, "images": ["images/tennis-injuries-type-grid.jpg"], "text": {"en": "Nine type options were compared on the same layout for legibility and sporting character. The final design uses the Saira family, with condensed italics for the title.", "zh": "在同一版式上比较九组字体方案的易读性与运动感。最终采用 Saira 字体家族，标题使用窄体斜体。"}}, {"label": {"en": "Interaction", "zh": "交互"}, "images": ["images/tennis-injuries-interaction-1.jpg", "images/tennis-injuries-interaction-2.jpg", "images/tennis-injuries-interaction-3.jpg", "images/tennis-injuries-interaction-4.jpg"], "text": {"en": "Hovering isolates one body region, injury type, season or court property, dimming the rest so readers can focus on a single comparison at a time.", "zh": "悬停时单独突出某一身体部位、损伤类型、年份或场地特性，其余内容淡化，让读者一次专注于一项比较。"}}, {"label": {"en": "Final", "zh": "成品"}, "images": ["images/tennis-injuries-final-1.jpg", "images/tennis-injuries-final-grid.jpg"], "text": {"en": "The home page compares all four tournaments. Each tournament page then takes on its own colours, from Australian blue and clay red to grass green and navy.", "zh": "首页比较四大满贯；进入各赛事页面后换上各自的配色：澳网的浅蓝、法网的红土色、温网的草绿和美网的深蓝。"}}],
-    },
     /* Placeholder template. Copy the block below, outside this comment, and fill it in.
        It shows on Home and Work, a click says "Construction in Progress", and it has no page.
     {
@@ -330,6 +309,27 @@ const CONTENT = {
       image: "images/catfe.jpg",
       imageSmall: "images/catfe-small.jpg",
       video: "",
+    },
+    {
+      id: "tennis-injuries",
+      title: { en: "Game. Set. Hurt.", zh: "Game. Set. Hurt." },
+      description: { en: "An interactive data visualization of tennis injuries at the four Grand Slams", zh: "四大满贯网球损伤的交互式数据可视化" },
+      type: { en: "Interactivity", zh: "交互" },
+      courseCode: "MSc 2023",
+      instructor: "Jodie Jenkinson",
+      audience: { en: "Tennis Players, Coaches, Athletic Trainers / Physiotherapists", zh: "网球运动员、教练、运动防护师 / 物理治疗师" },
+      medium: "Figma, Adobe Illustrator, RAWGraphs, Claude Code",
+      date: "2026",
+      about: {
+        en: "Each Grand Slam is played on its own court. Game. Set. Hurt. sets the character of each surface (bounce, friction, pace, rally duration and ace rate) beside published injury data for women and men, by body region and injury type. Readers can switch between tournaments to see where injuries concentrate, as a starting point for training and prevention.",
+        zh: "四大满贯各有自己的球场。Game. Set. Hurt. 将每种场地的特性（弹跳、摩擦、球速、回合时长与发球直接得分率）与已发表的男女运动员损伤数据并置，按身体部位和损伤类型呈现。读者可以切换赛事，查看损伤集中在哪里，作为训练与预防的起点。",
+      },
+      link: "https://chenxuan-tao.github.io/Tennis-Injuries/",
+      embed: "/Tennis-Injuries/", // runs inside this page on computers; phones get the picture
+      image: "images/tennis-injuries-aus.jpg",
+      imageSmall: "images/tennis-injuries-aus-small.jpg",
+      video: "",
+      process: [{"label": {"en": "Starting point", "zh": "起点"}, "images": ["images/tennis-injuries-previous.jpg"], "text": {"en": "The original poster was cluttered and hard to read. Decoration competed with four dense chord diagrams, and the data were not visualised clearly enough to compare tournaments.", "zh": "原版海报不清晰、杂乱，易读性不足。装饰与四张密集的弦图相互争抢，数据可视化不够到位，难以比较各赛事。"}}, {"label": {"en": "Ideation", "zh": "构思"}, "images": ["images/tennis-injuries-ideation-1.jpg", "images/tennis-injuries-ideation-2.jpg"], "text": {"en": "Wireframes borrowed the tennis court as a layout grid, placing the story and tournament details on one side and the injury data inside the court.", "zh": "线框稿以网球场作为版式网格，一侧放叙述与赛事信息，损伤数据则放进球场之中。"}}, {"label": {"en": "Color", "zh": "色彩"}, "images": ["images/tennis-injuries-color-1.jpg", "images/tennis-injuries-color-2.jpg", "images/tennis-injuries-color-3.jpg", "images/tennis-injuries-color-4.jpg"], "text": {"en": "Clay tests compared how the diagram reads on white and on a saturated field. The final system gives each Grand Slam a theme pair over two shared neutrals.", "zh": "以红土色做测试，比较图表在白底与高饱和底色上的可读性。最终每个大满贯各有一组主题色，并共用两个中性色。"}}, {"label": {"en": "Draft", "zh": "草稿"}, "images": ["images/tennis-injuries-draft-1.jpg", "images/tennis-injuries-draft-2.jpg"], "text": {"en": "Early drafts tested the tournament page and the home menu, combining a condensed title, a surface radar chart and an alluvial diagram of injuries by body region.", "zh": "早期草稿测试赛事页与首页菜单，组合了窄体标题、场地特性雷达图和按身体部位划分损伤的冲积图。"}}, {"label": {"en": "Typography", "zh": "字体"}, "images": ["images/tennis-injuries-type-grid.jpg"], "text": {"en": "Nine type options were compared on the same layout for legibility and sporting character. The final design uses the Saira family, with condensed italics for the title.", "zh": "在同一版式上比较九组字体方案的易读性与运动感。最终采用 Saira 字体家族，标题使用窄体斜体。"}}, {"label": {"en": "Interaction", "zh": "交互"}, "images": ["images/tennis-injuries-interaction-1.jpg", "images/tennis-injuries-interaction-2.jpg", "images/tennis-injuries-interaction-3.jpg", "images/tennis-injuries-interaction-4.jpg"], "text": {"en": "Hovering isolates one body region, injury type, season or court property, dimming the rest so readers can focus on a single comparison at a time.", "zh": "悬停时单独突出某一身体部位、损伤类型、年份或场地特性，其余内容淡化，让读者一次专注于一项比较。"}}, {"label": {"en": "Final", "zh": "成品"}, "images": ["images/tennis-injuries-final-1.jpg", "images/tennis-injuries-final-grid.jpg"], "text": {"en": "The home page compares all four tournaments. Each tournament page then takes on its own colours, from Australian blue and clay red to grass green and navy.", "zh": "首页比较四大满贯；进入各赛事页面后换上各自的配色：澳网的浅蓝、法网的红土色、温网的草绿和美网的深蓝。"}}],
     },
   ],
 
