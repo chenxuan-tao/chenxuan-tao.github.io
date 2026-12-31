@@ -280,8 +280,8 @@ const CONTENT = {
       },
       link: "https://chenxuan-tao.github.io/Tennis-Injuries/",
       embed: "/Tennis-Injuries/", // runs inside this page on computers; phones get the picture
-      image: "images/tennis-injuries.jpg",
-      imageSmall: "images/tennis-injuries-small.jpg",
+      image: "images/tennis-injuries-aus.jpg",
+      imageSmall: "images/tennis-injuries-aus-small.jpg",
       video: "",
       process: [],
     },
